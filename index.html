@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pocket Fix Kits: Order Prototype</title>
+<meta name="claude:search" content="Clickable mobile prototype of the Pocket Fix Kits order page, an emergency kit business for university students in Bahrain. A visitor picks a situation kit (Dress-Up, Exam Night, Campus Standard, Power), sees the items inside with icons, chooses a quantity, fills in a short form and gets an order receipt. Teal, coral and amber brand colors, rounded cards, like a simple landing page or Instagram link page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#FAF8F5;--text:#1A2E35;--card:#EAF4F6;--head:#1B4F64;--pick:#1B4F64;--pickt:#FAF8F5;--hot:#F07153;--line:#1B4F64;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A2E35;--text:#FAF8F5;--card:#23414B;--head:#EAF4F6;--pick:#F4B41A;--pickt:#1A2E35;--line:#EAF4F6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A2E35;--text:#FAF8F5;--card:#23414B;--head:#EAF4F6;--pick:#F4B41A;--pickt:#1A2E35;--line:#EAF4F6;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Poppins',system-ui,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:420px;padding:20px 18px 40px}
+header{display:flex;align-items:center;gap:14px}
+.logo{width:84px;height:84px;border-radius:22px;background:#FAF8F5;flex:none;object-fit:cover}
+h1{margin:0;font-size:26px;line-height:1.1;color:var(--head)}
+.tag{margin:4px 0 0;font-size:13px;font-weight:500;line-height:1.35}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.pills span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.lead{font-size:15px;line-height:1.5;margin:14px 0 0}
+h2{font-size:16px;margin:22px 0 10px;color:var(--head)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabs button{min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:6px;line-height:1.25}
+.tabs button[aria-pressed="true"]{background:var(--pick);color:var(--pickt);border-color:var(--pick)}
+.panel{margin-top:16px;border-radius:24px;padding:22px;box-shadow:0 0 0 3px var(--bg),0 0 0 5px currentColor}
+.panel h3{margin:0;font-size:24px}
+.panel .when{margin:4px 0 14px;font-size:15px}
+.panel ul{list-style:none;margin:0 0 16px;padding:0}
+.panel li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:2px dashed currentColor;font-size:15px}
+.ic{font-size:22px;width:30px;text-align:center;flex:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.price{font-size:28px;font-weight:700}
+.step{display:flex;align-items:center;gap:6px;background:#FAF8F5;color:#1A2E35;border-radius:14px;padding:4px}
+.step button{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#1A2E35;font:inherit;font-size:22px;font-weight:700;cursor:pointer}
+.step output{min-width:24px;text-align:center;font-weight:700;font-size:17px}
+.go{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:16px;background:#FAF8F5;color:#1A2E35;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.order{margin-top:18px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
+.order[hidden],.receipt[hidden],#formbox[hidden]{display:none}
+.sum{margin:0 0 4px;font-size:15px;font-weight:700}
+label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
+input,select{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;font-size:15px;padding:8px 12px}
+.place{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:16px;background:var(--hot);color:#1A2E35;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.msg{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--hot)}
+.receipt h3{margin:0 0 4px;font-size:20px;color:var(--head)}
+.receipt dl{margin:12px 0;padding:10px 0;border-top:2px dashed var(--line);border-bottom:2px dashed var(--line);font-size:14px;line-height:1.7}
+.receipt dt{float:left;clear:left;font-weight:700;margin-right:6px}
+.receipt dd{margin:0}
+.ghost{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.note{margin-top:24px;font-size:12px;line-height:1.5;opacity:.85}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img class="logo" alt="Pocket Fix Kits logo: a denim pocket holding a charging cable, a needle and thread, and a zipper pull" src="data:image/jpeg;base64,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">
+<div><h1>Pocket Fix Kits</h1><p class="tag">Small kits for big little emergencies.</p></div>
+</header>
+<div class="pills"><span>24 to 48h delivery</span><span>From BHD 3.00</span><span>Made for students</span></div>
+<p class="lead">Pick the kit that matches your day, and we’ll deliver it to your campus, dorm or home.</p>
+<h2>1. Pick your situation</h2>
+<div class="tabs" id="tabs"></div>
+<section class="panel" id="panel" aria-live="polite"></section>
+<section class="order" id="order" hidden>
+<div id="formbox">
+<h2 style="margin-top:0">2. Your details</h2>
+<p class="sum" id="sum"></p>
+<label for="name">Your name</label><input id="name" autocomplete="name">
+<label for="contact">Instagram or phone</label><input id="contact">
+<label for="where">Deliver to</label>
+<select id="where"><option>My dorm</option><option>My home</option><option>Campus pickup point</option></select>
+<label for="when">When do you need it?</label>
+<select id="when"><option>As soon as possible (24 to 48 hours)</option><option>Before my exam week</option><option>For an event this week</option></select>
+<button class="place" id="place" type="button">Place order</button>
+<p class="msg" id="msg" role="alert"></p>
+</div>
+<div class="receipt" id="receipt" hidden>
+<h3>Order received</h3>
+<p style="margin:0;font-size:14px" id="rnum"></p>
+<dl id="rdl"></dl>
+<p style="margin:0 0 12px;font-size:14px;line-height:1.5">We’ll message you to confirm, and your kit arrives within 24 to 48 hours.</p>
+<button class="ghost" id="again" type="button">Start a new order</button>
+</div>
+</section>
+<p class="note">Prototype only: nothing is sent or charged. In the real launch, orders arrive through Instagram at @PocketFixKits.</p>
+</main>
+<script>
+const kits=[
+{n:'Dress-Up Kit',e:'👗',w:'Weddings, presentations, interviews',p:3,bg:'#F07153',fg:'#1A2E35',i:[['🧵','Mini sewing kit'],['🧷','Safety pins'],['🖊️','Stain remover pen'],['💧','Wet wipes'],['🧹','Lint roller']]},
+{n:'Exam Night Kit',e:'📚',w:'Exams and deadlines',p:4.5,bg:'#F4B41A',fg:'#1B4F64',i:[['🔌','Charging cable'],['🗂️','Reusable flashcards'],['🔖','Page flags'],['🍵','Herbal tea']]},
+{n:'Campus Standard Kit',e:'🎒',w:'Everyday university emergencies',p:4.5,bg:'#1B4F64',fg:'#EAF4F6',i:[['🔌','Charging cable'],['🧼','Stain remover'],['💧','Wet wipes'],['🧻','Tissues'],['🧵','Mini sewing kit']]},
+{n:'Power Kit',e:'⚡',w:'Long days on campus',p:6,bg:'#1A2E35',fg:'#F4B41A',i:[['🎒','Campus Standard essentials'],['🔋','Mini power bank'],['🎧','Earphones']]}];
+let cur=0,qty=1;
+const $=id=>document.getElementById(id);
+const money=v=>'BHD '+v.toFixed(2);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function summary(){const k=kits[cur];$('sum').textContent=qty+' × '+k.n+': '+money(k.p*qty)}
+function show(){
+const k=kits[cur];
+document.querySelectorAll('#tabs button').forEach((b,x)=>b.setAttribute('aria-pressed',x===cur));
+const p=$('panel');p.style.background=k.bg;p.style.color=k.fg;p.textContent='';
+const ul=el('ul');
+k.i.forEach(t=>{const li=el('li');li.append(el('span','ic',t[0]),t[1]);ul.append(li)});
+const row=el('div','row');
+const pr=el('div','price',money(k.p*qty));
+const st=el('div','step');
+const mi=el('button','','−');mi.type='button';mi.setAttribute('aria-label','Fewer kits');
+const out=el('output','',qty);
+const pl=el('button','','+');pl.type='button';pl.setAttribute('aria-label','More kits');
+mi.onclick=()=>{if(qty>1){qty--;show()}};pl.onclick=()=>{if(qty<9){qty++;show()}};
+st.append(mi,out,pl);row.append(pr,st);
+const g=el('button','go','Order this kit');g.type='button';
+g.onclick=()=>{summary();$('order').hidden=false;$('formbox').hidden=false;$('receipt').hidden=true;$('msg').textContent='';$('order').scrollIntoView();$('name').focus()};
+p.append(el('h3','',k.n),el('p','when',k.w),ul,row,g);
+if(!$('order').hidden&&!$('formbox').hidden)summary();
+}
+kits.forEach((k,x)=>{const b=el('button','',k.e+' '+k.n);b.type='button';b.onclick=()=>{cur=x;show()};$('tabs').append(b)});
+$('place').onclick=()=>{
+const n=$('name').value.trim(),c=$('contact').value.trim();
+if(!n||!c){$('msg').textContent='Please add your name and Instagram or phone.';return}
+const k=kits[cur];
+$('rnum').textContent='Order PF-'+(1000+Math.floor(Math.random()*9000));
+const d=$('rdl');d.textContent='';
+[['Name',n],['Kit',qty+' × '+k.n],['Total',money(k.p*qty)],['Deliver to',$('where').value],['Needed',$('when').value]].forEach(r=>{d.append(el('dt','',r[0]+':'),el('dd','',r[1]))});
+$('formbox').hidden=true;$('receipt').hidden=false;
+};
+$('again').onclick=()=>{$('order').hidden=true;$('name').value='';$('contact').value='';qty=1;show();window.scrollTo(0,0)};
+show();
+</script>
+</body>
+</html>
